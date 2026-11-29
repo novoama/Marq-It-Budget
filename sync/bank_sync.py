@@ -11,7 +11,7 @@ Environment
   APP_PASSCODE   the app's passcode
   TELLER_CERT    contents of certificate.pem from teller.zip
   TELLER_KEY     contents of private_key.pem from teller.zip
-  SECRETS_JSON   all repository secrets as JSON; each TELLER_TOKEN_<NAME> is one connected bank
+  TELLER_TOKEN_* one per connected bank (the workflow lists the names it passes on)
   GITHUB_OUTPUT  where the workflow reads changed, message and problems
 """
 import base64, collections, csv, datetime as dt, gzip, hashlib, io, json, os, re, shutil, ssl, struct, subprocess
@@ -132,11 +132,7 @@ def transactions(acc_id, token, ctx, start):
 
 
 def tokens_from_secrets():
-    try:
-        allsec = json.loads(os.environ.get('SECRETS_JSON') or '{}')
-    except ValueError:
-        allsec = {}
-    return {k: v.strip() for k, v in sorted(allsec.items()) if k.startswith('TELLER_TOKEN_') and v and v.strip()}
+    return {k: v.strip() for k, v in sorted(os.environ.items()) if k.startswith('TELLER_TOKEN_') and v and v.strip()}
 
 
 def explain(name, e):
@@ -334,7 +330,7 @@ def main():
         return probe()
     toks = tokens_from_secrets()
     if not toks:
-        log('No banks connected yet: add a TELLER_TOKEN_<BANK> secret for each bank. Nothing to do.')
+        log('No banks connected yet: add a TELLER_TOKEN_<BANK> secret for each bank on connect.html. Nothing to do.')
         return output(changed='false', message='', problems='')
     missing = [k for k in ('APP_PASSCODE', 'TELLER_CERT', 'TELLER_KEY') if not (os.environ.get(k) or '').strip()]
     if missing:

@@ -101,11 +101,14 @@ label { font-weight: 650; font-size: 15px; }
 
   function say(text, kind) { msg.textContent = text; msg.className = 'msg' + (kind ? ' ' + kind : ''); }
 
+  // The sync on GitHub reads these names only (see .github/workflows/bank-sync.yml).
+  var KNOWN = [[/chase/i, 'CHASE'], [/capital one/i, 'CAPITAL_ONE'], [/discover/i, 'DISCOVER'], [/paypal/i, 'PAYPAL'],
+    [/fidelity|elan/i, 'FIDELITY'], [/american express|amex/i, 'AMEX']];
   var used = {};
   function secretName(bank) {
-    var base = 'TELLER_TOKEN_' + (String(bank).toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'BANK');
-    var name = base, n = 2;
-    while (used[name]) name = base + '_' + n++;
+    var name = null;
+    KNOWN.forEach(function (k) { if (!name && k[0].test(bank)) name = 'TELLER_TOKEN_' + k[1]; });
+    if (!name || used[name]) name = used.TELLER_TOKEN_OTHER_1 ? 'TELLER_TOKEN_OTHER_2' : 'TELLER_TOKEN_OTHER_1';
     used[name] = true;
     return name;
   }

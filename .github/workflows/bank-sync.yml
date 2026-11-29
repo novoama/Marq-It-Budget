@@ -1,6 +1,6 @@
 # Adds new bank transactions to Marq-It twice a day. See sync/bank_sync.py.
 # Secrets (Settings > Secrets and variables > Actions): APP_PASSCODE, TELLER_CERT, TELLER_KEY,
-# and one TELLER_TOKEN_<BANK> per bank connected on connect.html.
+# and one TELLER_TOKEN_<BANK> per bank connected on connect.html (the names listed under Sync).
 # This repository is public, so the log is too: the sync only prints counts.
 name: Bank sync
 
@@ -44,7 +44,15 @@ jobs:
           APP_PASSCODE: ${{ secrets.APP_PASSCODE }}
           TELLER_CERT: ${{ secrets.TELLER_CERT }}
           TELLER_KEY: ${{ secrets.TELLER_KEY }}
-          SECRETS_JSON: ${{ toJSON(secrets) }}
+          # one per bank, named the way connect.html names them
+          TELLER_TOKEN_CHASE: ${{ secrets.TELLER_TOKEN_CHASE }}
+          TELLER_TOKEN_CAPITAL_ONE: ${{ secrets.TELLER_TOKEN_CAPITAL_ONE }}
+          TELLER_TOKEN_DISCOVER: ${{ secrets.TELLER_TOKEN_DISCOVER }}
+          TELLER_TOKEN_PAYPAL: ${{ secrets.TELLER_TOKEN_PAYPAL }}
+          TELLER_TOKEN_FIDELITY: ${{ secrets.TELLER_TOKEN_FIDELITY }}
+          TELLER_TOKEN_AMEX: ${{ secrets.TELLER_TOKEN_AMEX }}
+          TELLER_TOKEN_OTHER_1: ${{ secrets.TELLER_TOKEN_OTHER_1 }}
+          TELLER_TOKEN_OTHER_2: ${{ secrets.TELLER_TOKEN_OTHER_2 }}
         run: python -I sync/bank_sync.py
 
       - name: Publish
