@@ -29,30 +29,38 @@ h2 { margin: 0; font-size: 18px; line-height: 1.3; }
 p { margin: 0; color: var(--muted); }
 a { color: var(--accent); }
 .lead { font-size: 16.5px; max-width: 38ch; }
-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-label { font-weight: 650; font-size: 15px; }
-.field { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 4px 16px; }
-.field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(174, 188, 255, .22); }
-.field input { width: 100%; height: 48px; border: 0; outline: 0; background: transparent; color: var(--ink);
-  font: 600 18px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .soft { font-size: 14px; }
-.go { margin-top: 6px; min-height: 56px; border: 0; border-radius: 18px; background: var(--foil); color: #141a3c;
-  font: 800 17.5px/1 -apple-system, system-ui, sans-serif; cursor: pointer; }
-.msg { min-height: 1.45em; font-size: 15px; }
+form, .box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.box { gap: 14px; padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: rgba(27, 33, 71, .72); }
+label { font-weight: 650; font-size: 15px; }
+.field { display: flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 4px 4px 4px 16px; }
+.field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(174, 188, 255, .22); }
+.field input { flex: 1; width: 100%; min-width: 0; height: 48px; border: 0; outline: 0; background: transparent; color: var(--ink);
+  font: 600 19px/1.2 -apple-system, system-ui, sans-serif; letter-spacing: .02em; }
+.go { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 56px; border: 0; border-radius: 18px;
+  background: var(--foil); color: #141a3c; font: 800 17.5px/1.15 -apple-system, system-ui, sans-serif; cursor: pointer; text-decoration: none; padding: 0 18px; }
+.go[disabled] { opacity: .65; }
+.plain { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 16px; border: 1px solid var(--line);
+  color: var(--accent); font: 700 16px/1 -apple-system, system-ui, sans-serif; text-decoration: none; padding: 0 16px; background: none; cursor: pointer; }
+.step { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; }
+.step + .step { padding-top: 14px; border-top: 1px solid var(--line); }
+.step .n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 1px solid var(--line);
+  font-weight: 800; font-size: 15px; color: var(--accent); }
+.step .body { display: grid; gap: 10px; min-width: 0; }
+.step h2 { padding-top: 3px; }
+.msg { min-height: 1.45em; font-size: 15px; color: var(--muted); }
+.msg:empty { display: none; }
 .msg.bad { color: var(--bad); }
-.msg.ok { color: var(--good); }
-.box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px; border-radius: 18px; border: 1px solid var(--line);
-  background: rgba(27, 33, 71, .72); }
-.box ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
-.bank { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
-.bank h3 { margin: 0; font-size: 16.5px; }
-.pair { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
-.pair span { color: var(--muted); font-size: 14px; }
-.pair code { font: 13.5px/1.35 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; color: var(--ink);
-  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; user-select: all; }
-.copy { border: 1px solid var(--line); background: none; color: var(--accent); font: 600 14px/1 -apple-system, system-ui, sans-serif;
-  padding: 10px 12px; border-radius: 12px; cursor: pointer; min-width: 74px; }
-.tag { justify-self: start; font-size: 13px; color: #141a3c; background: #f9d18f; border-radius: 999px; padding: 3px 10px; font-weight: 700; }
+.msg.good { color: var(--good); }
+.wait { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; }
+.wait i { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(174, 188, 255, .3); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .wait i { animation: none; } }
+.banks { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.banks li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--panel); }
+.banks .fix { color: var(--bad); font-weight: 650; }
+.banks .ok { color: var(--good); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 </style>
@@ -61,109 +69,226 @@ label { font-weight: 650; font-size: 15px; }
 <main>
   <img class="mark" src="icons/icon-192.png" alt="">
   <h1>Connect your banks</h1>
-  <p class="lead">Each bank you connect here lets the Marq&#8209;It sync read its transactions twice a day. It can read them, never move money.</p>
-  <p class="tag" id="sandbox" hidden>Sandbox: test banks only</p>
+  <p class="lead">Marq&#8209;It reads your transactions through Plaid twice a day. It can see transactions and balances, never move money.</p>
 
-  <form id="form" novalidate>
-    <label for="app">Teller application ID</label>
+  <form id="unlock" hidden autocomplete="on">
+    <input class="vh" type="text" name="username" autocomplete="username" value="Marq-It" tabindex="-1" aria-hidden="true">
+    <label for="pass">Passcode</label>
     <div class="field">
-      <input id="app" name="app" placeholder="app_…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <input id="pass" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
     </div>
-    <p class="soft">It’s on your Teller dashboard and starts with app_. This browser remembers it.</p>
-    <button class="go" type="submit" id="go">Connect a bank</button>
-    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <p class="soft">Your Marq-It passcode. The Plaid sign-in link is locked with it.</p>
+    <button class="go" type="submit" id="unlock-go">Unlock</button>
+    <p class="msg" id="unlock-msg" role="status" aria-live="polite"></p>
   </form>
 
-  <section class="box" id="done" hidden aria-labelledby="done-h">
-    <h2 id="done-h">Add each code to GitHub</h2>
-    <ol>
-      <li>Open your <a id="secret-link" target="_blank" rel="noopener">repository’s new secret page</a>.</li>
-      <li>Paste the <b>Name</b> and the <b>Secret</b> shown below, then tap <b>Add secret</b>.</li>
-      <li>Come back and connect the next bank.</li>
-    </ol>
-    <p class="soft">The codes only show on this page. If it closes first, connect that bank again.</p>
-    <div id="list"></div>
+  <section class="box" id="steps" hidden aria-label="Connect a bank">
+    <div class="step">
+      <span class="n" aria-hidden="true">1</span>
+      <div class="body">
+        <h2>Start it on GitHub</h2>
+        <p>Tap <b>Run workflow</b>, then the green <b>Run workflow</b>. To fix a bank that needs signing in again, type its name in the box first.</p>
+        <a class="plain" id="gh" target="_blank" rel="noopener">Open GitHub</a>
+      </div>
+    </div>
+    <div class="step">
+      <span class="n" aria-hidden="true">2</span>
+      <div class="body">
+        <h2>Sign in through Plaid</h2>
+        <p class="wait" id="waiting" hidden><i aria-hidden="true"></i><span>Waiting for GitHub. It takes a minute or two.</span></p>
+        <a class="go" id="plaid" hidden>Open Plaid</a>
+        <p class="soft" id="plaid-tip" hidden>Pick your bank and sign in. If it asks which accounts to share, choose all of them. For Chase that’s checking and both cards.</p>
+        <p class="msg" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="box" id="list-box" hidden aria-labelledby="list-h">
+    <h2 id="list-h">Connected banks</h2>
+    <ul class="banks" id="banks"></ul>
   </section>
 </main>
-<script src="https://cdn.teller.io/connect/connect.js"></script>
 <script>
 (function () {
   'use strict';
-  var REPO = 'novoama/marq-it-budget';
-  var KEY = 'marq-it-teller-app';
+  var WORKFLOW = 'https://github.com/novoama/Marq-It-Budget/actions/workflows/connect-bank.yml';
+  var MAGIC = 'MBA1', FRESH_MS = 32 * 60 * 1000;
   function $(id) { return document.getElementById(id); }
-  var params = new URLSearchParams(location.search);
-  var env = params.get('env') === 'sandbox' ? 'sandbox' : 'development';
-  $('sandbox').hidden = env !== 'sandbox';
-  $('secret-link').href = 'https://github.com/' + REPO + '/settings/secrets/actions/new';
-  var app = $('app'), msg = $('msg');
-  try { app.value = localStorage.getItem(KEY) || ''; } catch (e) { /* private mode */ }
+  $('gh').href = WORKFLOW;
 
-  function say(text, kind) { msg.textContent = text; msg.className = 'msg' + (kind ? ' ' + kind : ''); }
-
-  // The sync on GitHub reads these names only (see .github/workflows/bank-sync.yml).
-  var KNOWN = [[/chase/i, 'CHASE'], [/capital one/i, 'CAPITAL_ONE'], [/discover/i, 'DISCOVER'], [/paypal/i, 'PAYPAL'],
-    [/fidelity|elan/i, 'FIDELITY'], [/american express|amex/i, 'AMEX']];
-  var used = {};
-  function secretName(bank) {
-    var name = null;
-    KNOWN.forEach(function (k) { if (!name && k[0].test(bank)) name = 'TELLER_TOKEN_' + k[1]; });
-    if (!name || used[name]) name = used.TELLER_TOKEN_OTHER_1 ? 'TELLER_TOKEN_OTHER_2' : 'TELLER_TOKEN_OTHER_1';
-    used[name] = true;
-    return name;
-  }
-
-  function copyButton(text, label) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
-    b.setAttribute('aria-label', 'Copy ' + label);
-    b.addEventListener('click', function () {
-      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+  // ------------------------------------------------------------ the key the app keeps (same store as the app)
+  function db() {
+    return new Promise(function (ok, no) {
+      var r = indexedDB.open('budget-lock', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('k'); };
+      r.onsuccess = function () { ok(r.result); };
+      r.onerror = function () { no(r.error); };
     });
-    return b;
   }
-
-  function pair(label, text) {
-    var row = document.createElement('div'); row.className = 'pair';
-    var l = document.createElement('span'); l.textContent = label;
-    var c = document.createElement('code'); c.textContent = text;
-    row.append(l, c, copyButton(text, label.toLowerCase()));
-    return row;
-  }
-
-  function connected(e) {
-    var bank = (e && e.enrollment && e.enrollment.institution && e.enrollment.institution.name) || 'Bank';
-    var token = e && e.accessToken;
-    if (!token) { say('Teller did not send a code back. Try connecting ' + bank + ' again.', 'bad'); return; }
-    var item = document.createElement('div'); item.className = 'bank';
-    var h = document.createElement('h3'); h.textContent = bank + ' connected';
-    item.append(h, pair('Name', secretName(bank)), pair('Secret', token));
-    $('list').prepend(item);
-    $('done').hidden = false;
-    say(bank + ' is connected. Add its code to GitHub, then connect the next bank.', 'ok');
-  }
-
-  var teller = null, tellerApp = null;
-  $('form').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var id = app.value.trim();
-    if (!/^app_[A-Za-z0-9]+$/.test(id)) { say('Paste the application ID from your Teller dashboard. It starts with app_.', 'bad'); app.focus(); return; }
-    try { localStorage.setItem(KEY, id); } catch (e) { /* private mode */ }
-    if (!window.TellerConnect) { say('Teller’s sign-in did not load. Check the connection and reload this page.', 'bad'); return; }
-    if (!teller || tellerApp !== id) {
-      tellerApp = id;
-      teller = window.TellerConnect.setup({
-        applicationId: id,
-        environment: env,
-        products: ['transactions', 'balance'],
-        onSuccess: connected,
-        onExit: function () { if (!$('list').children.length) say(''); }
+  function kv(mode, fn) {
+    return db().then(function (d) {
+      return new Promise(function (ok, no) {
+        var tx = d.transaction('k', mode), req = fn(tx.objectStore('k'));
+        tx.oncomplete = function () { ok(req && req.result); };
+        tx.onerror = tx.onabort = function () { no(tx.error); };
       });
-    }
-    say('');
-    teller.open();
+    });
+  }
+  function getKey() { return kv('readonly', function (s) { return s.get('key'); }).catch(function () { return null; }); }
+  function putKey(rec) { return kv('readwrite', function (s) { return s.put(rec, 'key'); }).catch(function () {}); }
+
+  // ------------------------------------------------------------ locked files
+  function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function hex(u) { var s = ''; for (var i = 0; i < u.length; i++) s += (u[i] < 16 ? '0' : '') + u[i].toString(16); return s; }
+  function parse(buf) {
+    var u = new Uint8Array(buf);
+    if (u.length < 40 || String.fromCharCode(u[0], u[1], u[2], u[3]) !== MAGIC) throw new Error('format');
+    return { iter: new DataView(buf).getUint32(4), salt: u.slice(8, 24), iv: u.slice(24, 36), ct: u.slice(36) };
+  }
+  function derive(pass, p) {
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(norm(pass)), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: p.salt, iterations: p.iter, hash: 'SHA-256' }, base,
+        { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    });
+  }
+  function openWith(key, p) {
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: p.iv }, key, p.ct).then(function (plain) {
+      return new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    }).then(function (t) { return JSON.parse(t); });
+  }
+  function fetchLocked(name) {
+    return fetch(name + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (r.status === 404) return null;
+      if (!r.ok) throw new Error('http');
+      return r.arrayBuffer().then(parse);
+    });
+  }
+
+  var key = null, salt = null;
+
+  // ------------------------------------------------------------ what the page shows
+  var since = 0;
+  try { since = +sessionStorage.getItem('marq-it-started') || 0; } catch (e) { /* private mode */ }
+  var back = /[?&]done=1/.test(location.search);
+  $('gh').addEventListener('click', function () {
+    since = Date.now();
+    try { sessionStorage.setItem('marq-it-started', String(since)); } catch (e) { /* private mode */ }
+    render(last);
   });
+
+  function names(list) {
+    list = list || [];
+    return list.length < 2 ? (list[0] || 'Your bank') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
+  }
+  function say(text, kind) { $('status').textContent = text || ''; $('status').className = 'msg' + (kind ? ' ' + kind : ''); }
+
+  var last = null;
+  function render(info) {
+    last = info;
+    var created = (info && Date.parse(info.created || '')) || 0;
+    var fresh = Date.now() - created < FRESH_MS;
+    var open = !!(info && info.status === 'waiting' && info.url && fresh);
+    var newer = created >= since - 5000;
+    $('plaid').hidden = !open;
+    $('plaid-tip').hidden = !open;
+    if (open) $('plaid').href = info.url;
+    $('plaid').textContent = info && info.kind === 'fix' ? 'Open Plaid to fix ' + (info.bank || 'your bank') : 'Open Plaid';
+    var waiting = !open && !!since && Date.now() - since < 10 * 60 * 1000 && !newer;
+    $('waiting').hidden = !waiting;
+    var ago = function (field) { return Date.now() - ((info && Date.parse(info[field] || '')) || 0); };
+    var verb = info && info.kind === 'fix' ? ' fixed' : ' connected';
+    if (open || waiting) say('');
+    else if (info && info.status === 'syncing' && ago('updated') < 30 * 60 * 1000) say(names(info.done) + verb + '. Adding your transactions now…', 'good');
+    else if (info && info.status === 'done' && ago('finished') < 6 * 3600 * 1000) say(names(info.done) + verb +
+      (typeof info.added === 'number' ? '. ' + info.added + ' new transaction' + (info.added === 1 ? '' : 's') + ' added' : '') +
+      '. Open Marq-It to sort them.', 'good');
+    else if (info && info.status === 'expired' && ago('updated') < 6 * 3600 * 1000) say('The last link closed before a bank was connected. Start again with step 1.', 'bad');
+    else if (info && info.status === 'waiting' && ago('created') < 6 * 3600 * 1000) say('That link has expired. Start again with step 1.', 'bad');
+    else if (back) say('Finishing up…');
+    else say(info && (info.banks || []).length ? 'To connect another bank or fix one, start with step 1.' : 'No sign-in link yet. Start with step 1.');
+    var banks = (info && info.banks) || [];
+    $('list-box').hidden = !banks.length;
+    var ul = $('banks');
+    ul.textContent = '';
+    banks.forEach(function (b) {
+      var li = document.createElement('li');
+      var n = document.createElement('span');
+      n.textContent = b.name + (b.accounts ? ' · ' + b.accounts + ' account' + (b.accounts === 1 ? '' : 's') : '');
+      var s = document.createElement('span');
+      s.className = b.ok ? 'ok' : 'fix';
+      s.textContent = b.ok ? 'Working' : 'Needs fixing';
+      li.append(n, s);
+      ul.append(li);
+    });
+  }
+
+  var polling = false;
+  function poll() {
+    if (polling || document.visibilityState === 'hidden' || !key) return;
+    polling = true;
+    fetchLocked('link.enc').then(function (p) {
+      if (!p) return render(null);
+      if (hex(p.salt) !== salt) { needPass(); return; }
+      return openWith(key, p).then(render);
+    }).catch(function () { /* try again on the next tick */ }).then(function () { polling = false; });
+  }
+
+  var started = false;
+  function ready() {
+    $('unlock').hidden = true;
+    $('steps').hidden = false;
+    render(null);
+    poll();
+    if (!started) {
+      started = true;
+      setInterval(poll, 6000);
+      document.addEventListener('visibilitychange', poll);
+    }
+  }
+  function needPass() {
+    key = null;
+    $('steps').hidden = true;
+    $('unlock').hidden = false;
+    $('pass').focus();
+  }
+
+  $('unlock').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var pass = $('pass').value;
+    if (!pass.trim()) return;
+    $('unlock-go').disabled = true;
+    $('unlock-msg').className = 'msg';
+    $('unlock-msg').textContent = 'Checking…';
+    fetchLocked('app.enc').then(function (p) {
+      if (!p) throw new Error('http');
+      return derive(pass, p).then(function (k) {
+        return openWith(k, p).then(function () {
+          key = k;
+          salt = hex(p.salt);
+          return putKey({ key: k, salt: salt });
+        }, function () { throw new Error('pass'); });
+      });
+    }).then(function () {
+      $('unlock-msg').textContent = '';
+      ready();
+    }, function (e) {
+      $('unlock-msg').className = 'msg bad';
+      $('unlock-msg').textContent = e && e.message === 'pass' ? 'That passcode didn’t work. Check it and try again.' :
+        'Couldn’t load your app files. Check the connection and try again.';
+    }).then(function () { $('unlock-go').disabled = false; });
+  });
+
+  if (!window.crypto || !crypto.subtle || typeof DecompressionStream !== 'function') {
+    $('unlock').hidden = false;
+    $('unlock-msg').className = 'msg bad';
+    $('unlock-msg').textContent = 'This browser is too old for this page. Try Chrome or Safari.';
+    return;
+  }
+  getKey().then(function (rec) {
+    if (!rec || !rec.salt) return needPass();
+    var k = rec.key ? Promise.resolve(rec.key) : crypto.subtle.importKey('raw', rec.raw, { name: 'AES-GCM' }, false, ['decrypt']);
+    return k.then(function (k2) { key = k2; salt = rec.salt; ready(); });
+  }).catch(needPass);
 })();
 </script>
 </body>

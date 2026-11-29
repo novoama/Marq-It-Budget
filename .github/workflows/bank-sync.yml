@@ -1,6 +1,6 @@
-# Adds new bank transactions to Marq-It twice a day. See sync/bank_sync.py.
-# Secrets (Settings > Secrets and variables > Actions): APP_PASSCODE, TELLER_CERT, TELLER_KEY,
-# and one TELLER_TOKEN_<BANK> per bank connected on connect.html (the names listed under Sync).
+# Adds new bank transactions to Marq-It twice a day, through Plaid. See sync/bank_sync.py.
+# Secrets (Settings > Secrets and variables > Actions): APP_PASSCODE, PLAID_CLIENT_ID, PLAID_SECRET.
+# Banks are connected with the "Connect a bank" workflow and connect.html.
 # This repository is public, so the log is too: the sync only prints counts.
 name: Bank sync
 
@@ -11,9 +11,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'run, dry (sync without publishing) or probe (check Teller sandbox)'
-        required: false
-        default: run
+        description: 'sync = add new transactions now, check = test the Plaid keys, dry = sync without publishing'
+        type: choice
+        options: [sync, check, dry]
+        default: sync
 
 permissions:
   contents: write
@@ -40,33 +41,14 @@ jobs:
       - name: Sync
         id: sync
         env:
-          MODE: ${{ github.event.inputs.mode || 'run' }}
+          MODE: ${{ github.event.inputs.mode || 'sync' }}
           APP_PASSCODE: ${{ secrets.APP_PASSCODE }}
-          TELLER_CERT: ${{ secrets.TELLER_CERT }}
-          TELLER_KEY: ${{ secrets.TELLER_KEY }}
-          # one per bank, named the way connect.html names them
-          TELLER_TOKEN_CHASE: ${{ secrets.TELLER_TOKEN_CHASE }}
-          TELLER_TOKEN_CAPITAL_ONE: ${{ secrets.TELLER_TOKEN_CAPITAL_ONE }}
-          TELLER_TOKEN_DISCOVER: ${{ secrets.TELLER_TOKEN_DISCOVER }}
-          TELLER_TOKEN_PAYPAL: ${{ secrets.TELLER_TOKEN_PAYPAL }}
-          TELLER_TOKEN_FIDELITY: ${{ secrets.TELLER_TOKEN_FIDELITY }}
-          TELLER_TOKEN_AMEX: ${{ secrets.TELLER_TOKEN_AMEX }}
-          TELLER_TOKEN_OTHER_1: ${{ secrets.TELLER_TOKEN_OTHER_1 }}
-          TELLER_TOKEN_OTHER_2: ${{ secrets.TELLER_TOKEN_OTHER_2 }}
+          PLAID_CLIENT_ID: ${{ secrets.PLAID_CLIENT_ID }}
+          PLAID_SECRET: ${{ secrets.PLAID_SECRET }}
+          PLAID_ENV: ${{ secrets.PLAID_ENV }}
+          PUBLISH: '1'
+          GITHUB_TOKEN: ${{ github.token }}
         run: python -I sync/bank_sync.py
-
-      - name: Publish
-        if: steps.sync.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          MESSAGE: ${{ steps.sync.outputs.message }}
-        run: |
-          git config user.name 'Marq-It bank sync'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add app.enc project.enc index.html sw.js manifest.webmanifest
-          git commit -q -m "$MESSAGE"
-          git push -q
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || echo 'Pages will pick up the change on its own.'
 
       - name: Report problems
         if: steps.sync.outputs.problems != ''
