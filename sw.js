@@ -1,6 +1,6 @@
 /* Keeps the budget app working offline. The page and the locked data come from the network first, so an update
    shows up the next time the app opens online; without a connection the saved copies open instead. */
-var VERSION = 'budget-20261128T140722Z';
+var VERSION = 'budget-20261129T165356Z';
 var SHELL = ['./', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable.png', './app.enc'];
 var FONTS = 'budget-fonts';
@@ -38,7 +38,12 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin === self.location.origin) {
     var scope = new URL(self.registration.scope);
-    if (req.mode === 'navigate') { e.respondWith(fresh(req, new Request(scope.href))); return; }
+    if (req.mode === 'navigate') {
+      // Only the app itself opens from the saved copy. Other pages, like connect.html, come straight from the network.
+      var path = url.origin + url.pathname;
+      if (path === scope.href || path === scope.href + 'index.html') e.respondWith(fresh(req, new Request(scope.href)));
+      return;
+    }
     if (/\/app\.enc$/.test(url.pathname)) { e.respondWith(fresh(req, new Request(new URL('app.enc', scope).href))); return; }
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) { return hit || fetch(req); }));
     return;

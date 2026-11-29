@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12173a">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Connect your banks · Marq-It</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+:root {
+  --bg: #12173a; --panel: #1b2147; --line: rgba(173, 184, 255, .18); --ink: #f3f4ff; --muted: #a7add3; --accent: #aebcff;
+  --bad: #ff9d9d; --good: #9ff0c8;
+  --foil: linear-gradient(118deg, #7fe0f2 0%, #a8b5fb 26%, #eeaaf8 50%, #f9d18f 74%, #7fe0f2 100%);
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); font: 16px/1.45 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  display: flex; justify-content: center; padding: calc(36px + env(safe-area-inset-top)) 22px calc(36px + env(safe-area-inset-bottom));
+  background: radial-gradient(120% 70% at 18% 0%, #222a66 0%, rgba(18, 23, 58, 0) 62%), var(--bg);
+}
+main { width: 100%; max-width: 460px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; }
+main > * { min-width: 0; }
+.mark { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 14px 34px rgba(4, 7, 24, .6); }
+h1 { margin: 0; font: 800 42px/0.95 "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif; }
+h2 { margin: 0; font-size: 18px; line-height: 1.3; }
+p { margin: 0; color: var(--muted); }
+a { color: var(--accent); }
+.lead { font-size: 16.5px; max-width: 38ch; }
+form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+label { font-weight: 650; font-size: 15px; }
+.field { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 4px 16px; }
+.field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(174, 188, 255, .22); }
+.field input { width: 100%; height: 48px; border: 0; outline: 0; background: transparent; color: var(--ink);
+  font: 600 18px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.soft { font-size: 14px; }
+.go { margin-top: 6px; min-height: 56px; border: 0; border-radius: 18px; background: var(--foil); color: #141a3c;
+  font: 800 17.5px/1 -apple-system, system-ui, sans-serif; cursor: pointer; }
+.msg { min-height: 1.45em; font-size: 15px; }
+.msg.bad { color: var(--bad); }
+.msg.ok { color: var(--good); }
+.box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px; border-radius: 18px; border: 1px solid var(--line);
+  background: rgba(27, 33, 71, .72); }
+.box ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.bank { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.bank h3 { margin: 0; font-size: 16.5px; }
+.pair { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.pair span { color: var(--muted); font-size: 14px; }
+.pair code { font: 13.5px/1.35 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; user-select: all; }
+.copy { border: 1px solid var(--line); background: none; color: var(--accent); font: 600 14px/1 -apple-system, system-ui, sans-serif;
+  padding: 10px 12px; border-radius: 12px; cursor: pointer; min-width: 74px; }
+.tag { justify-self: start; font-size: 13px; color: #141a3c; background: #f9d18f; border-radius: 999px; padding: 3px 10px; font-weight: 700; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="mark" src="icons/icon-192.png" alt="">
+  <h1>Connect your banks</h1>
+  <p class="lead">Each bank you connect here lets the Marq&#8209;It sync read its transactions twice a day. It can read them, never move money.</p>
+  <p class="tag" id="sandbox" hidden>Sandbox: test banks only</p>
+
+  <form id="form" novalidate>
+    <label for="app">Teller application ID</label>
+    <div class="field">
+      <input id="app" name="app" placeholder="app_…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+    </div>
+    <p class="soft">It’s on your Teller dashboard and starts with app_. This browser remembers it.</p>
+    <button class="go" type="submit" id="go">Connect a bank</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="box" id="done" hidden aria-labelledby="done-h">
+    <h2 id="done-h">Add each code to GitHub</h2>
+    <ol>
+      <li>Open your <a id="secret-link" target="_blank" rel="noopener">repository’s new secret page</a>.</li>
+      <li>Paste the <b>Name</b> and the <b>Secret</b> shown below, then tap <b>Add secret</b>.</li>
+      <li>Come back and connect the next bank.</li>
+    </ol>
+    <p class="soft">The codes only show on this page. If it closes first, connect that bank again.</p>
+    <div id="list"></div>
+  </section>
+</main>
+<script src="https://cdn.teller.io/connect/connect.js"></script>
+<script>
+(function () {
+  'use strict';
+  var REPO = 'novoama/marq-it-budget';
+  var KEY = 'marq-it-teller-app';
+  function $(id) { return document.getElementById(id); }
+  var params = new URLSearchParams(location.search);
+  var env = params.get('env') === 'sandbox' ? 'sandbox' : 'development';
+  $('sandbox').hidden = env !== 'sandbox';
+  $('secret-link').href = 'https://github.com/' + REPO + '/settings/secrets/actions/new';
+  var app = $('app'), msg = $('msg');
+  try { app.value = localStorage.getItem(KEY) || ''; } catch (e) { /* private mode */ }
+
+  function say(text, kind) { msg.textContent = text; msg.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+  var used = {};
+  function secretName(bank) {
+    var base = 'TELLER_TOKEN_' + (String(bank).toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'BANK');
+    var name = base, n = 2;
+    while (used[name]) name = base + '_' + n++;
+    used[name] = true;
+    return name;
+  }
+
+  function copyButton(text, label) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
+    b.setAttribute('aria-label', 'Copy ' + label);
+    b.addEventListener('click', function () {
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+    });
+    return b;
+  }
+
+  function pair(label, text) {
+    var row = document.createElement('div'); row.className = 'pair';
+    var l = document.createElement('span'); l.textContent = label;
+    var c = document.createElement('code'); c.textContent = text;
+    row.append(l, c, copyButton(text, label.toLowerCase()));
+    return row;
+  }
+
+  function connected(e) {
+    var bank = (e && e.enrollment && e.enrollment.institution && e.enrollment.institution.name) || 'Bank';
+    var token = e && e.accessToken;
+    if (!token) { say('Teller did not send a code back. Try connecting ' + bank + ' again.', 'bad'); return; }
+    var item = document.createElement('div'); item.className = 'bank';
+    var h = document.createElement('h3'); h.textContent = bank + ' connected';
+    item.append(h, pair('Name', secretName(bank)), pair('Secret', token));
+    $('list').prepend(item);
+    $('done').hidden = false;
+    say(bank + ' is connected. Add its code to GitHub, then connect the next bank.', 'ok');
+  }
+
+  var teller = null, tellerApp = null;
+  $('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var id = app.value.trim();
+    if (!/^app_[A-Za-z0-9]+$/.test(id)) { say('Paste the application ID from your Teller dashboard. It starts with app_.', 'bad'); app.focus(); return; }
+    try { localStorage.setItem(KEY, id); } catch (e) { /* private mode */ }
+    if (!window.TellerConnect) { say('Teller’s sign-in did not load. Check the connection and reload this page.', 'bad'); return; }
+    if (!teller || tellerApp !== id) {
+      tellerApp = id;
+      teller = window.TellerConnect.setup({
+        applicationId: id,
+        environment: env,
+        products: ['transactions', 'balance'],
+        onSuccess: connected,
+        onExit: function () { if (!$('list').children.length) say(''); }
+      });
+    }
+    say('');
+    teller.open();
+  });
+})();
+</script>
+</body>
+</html>

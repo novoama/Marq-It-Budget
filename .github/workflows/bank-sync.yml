@@ -1,0 +1,69 @@
+# Adds new bank transactions to Marq-It twice a day. See sync/bank_sync.py.
+# Secrets (Settings > Secrets and variables > Actions): APP_PASSCODE, TELLER_CERT, TELLER_KEY,
+# and one TELLER_TOKEN_<BANK> per bank connected on connect.html.
+# This repository is public, so the log is too: the sync only prints counts.
+name: Bank sync
+
+on:
+  schedule:
+    - cron: '41 11 * * *'  # about 6:41 am in New York
+    - cron: '41 23 * * *'  # about 6:41 pm
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'run, dry (sync without publishing) or probe (check Teller sandbox)'
+        required: false
+        default: run
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: bank-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: python -m pip install --quiet --disable-pip-version-check 'cryptography>=42'
+
+      - name: Sync
+        id: sync
+        env:
+          MODE: ${{ github.event.inputs.mode || 'run' }}
+          APP_PASSCODE: ${{ secrets.APP_PASSCODE }}
+          TELLER_CERT: ${{ secrets.TELLER_CERT }}
+          TELLER_KEY: ${{ secrets.TELLER_KEY }}
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+        run: python -I sync/bank_sync.py
+
+      - name: Publish
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ steps.sync.outputs.message }}
+        run: |
+          git config user.name 'Marq-It bank sync'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app.enc project.enc index.html sw.js manifest.webmanifest
+          git commit -q -m "$MESSAGE"
+          git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || echo 'Pages will pick up the change on its own.'
+
+      - name: Report problems
+        if: steps.sync.outputs.problems != ''
+        env:
+          PROBLEMS: ${{ steps.sync.outputs.problems }}
+        run: |
+          echo "::error::$PROBLEMS"
+          exit 1
