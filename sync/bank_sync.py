@@ -92,22 +92,22 @@ def get(path, token, ctx, **params):
     auth = base64.b64encode((token + ':').encode()).decode()
     req = Request(url, headers={'Authorization': 'Basic ' + auth, 'Accept': 'application/json',
                                 'User-Agent': 'marq-it-bank-sync'})
-    for attempt in range(4):
+    for attempt in range(3):
         try:
-            with urlopen(req, context=ctx, timeout=90) as r:
+            with urlopen(req, context=ctx, timeout=60) as r:
                 return json.loads(r.read().decode('utf-8'))
         except HTTPError as e:
             try:
                 code = (json.loads(e.read().decode('utf-8', 'replace')).get('error') or {}).get('code')
             except Exception:
                 code = None
-            if e.code >= 500 and attempt < 3:
-                time.sleep(6 * (attempt + 1))
+            if e.code >= 500 and attempt < 2:
+                time.sleep(8 * (attempt + 1))
                 continue
             raise TellerError(e.code, code)
         except (URLError, TimeoutError, ssl.SSLError, ConnectionError) as e:
-            if attempt < 3:
-                time.sleep(6 * (attempt + 1))
+            if attempt < 2:
+                time.sleep(8 * (attempt + 1))
                 continue
             raise TellerError(0, type(e).__name__)
 
@@ -297,12 +297,20 @@ def rebuild(root):
 
 # ------------------------------------------------------------------ modes
 def probe():
-    """Check Teller's sandbox: how its accounts and amounts look. Sandbox data is made up, so it can be printed."""
-    ctx = ssl.create_default_context()
+    """Check Teller's sandbox: how its accounts and amounts look. Sandbox data is made up, so it can be printed.
+    Teller does not answer without the certificate, so this needs TELLER_CERT and TELLER_KEY."""
+    tmp = tempfile.mkdtemp()
+    ctx = tls(os.environ.get('TELLER_CERT'), os.environ.get('TELLER_KEY'), tmp)
+    log('certificate:', 'yes' if os.environ.get('TELLER_CERT') and os.environ.get('TELLER_KEY') else 'no')
     toks = {k: v for k, v in tokens_from_secrets().items() if v.startswith('test_')} or {'docs': SANDBOX_TOKEN}
     lines = []
     for name, tok in toks.items():
-        accs = get('/accounts', tok, ctx)
+        log(f'{name}: asking Teller for accounts')
+        try:
+            accs = get('/accounts', tok, ctx)
+        except TellerError as e:
+            log(f'{name}: {e}')
+            continue
         lines.append(f'{name}: {len(accs)} accounts')
         for a in accs:
             start = dt.date.today() - dt.timedelta(days=60)
