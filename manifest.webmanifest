@@ -1,5 +1,5 @@
 {
-  "name": "Marq-It Budget",
+  "name": "Marq-It",
   "short_name": "Marq-It",
   "description": "Budget and resale tracker",
   "id": "./",
@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#12173a",
-  "theme_color": "#12173a",
+  "background_color": "#100b1f",
+  "theme_color": "#100b1f",
   "icons": [
     {
       "src": "icons/icon-192.png",

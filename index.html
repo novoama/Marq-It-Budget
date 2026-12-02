@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#12173a">
+<meta name="theme-color" content="#100b1f">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Marq-It Budget</title>
+<title>Marq-It</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root {
-  --bg: #12173a; --panel: #1b2147; --line: rgba(173, 184, 255, .18); --ink: #f3f4ff; --muted: #a7add3; --accent: #aebcff; --bad: #ff9d9d;
+  --bg: #100b1f; --panel: #1a1430; --line: rgba(206, 192, 255, .16); --ink: #f3efff; --muted: #ada2cf; --accent: #b59dff; --bad: #ff8fa3;
   --foil: linear-gradient(118deg, #7fe0f2 0%, #a8b5fb 26%, #eeaaf8 50%, #f9d18f 74%, #7fe0f2 100%);
 }
 * { box-sizing: border-box; }
@@ -25,7 +25,7 @@ body {
   margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--ink); font: 16px/1.45 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: calc(28px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
-  background: radial-gradient(120% 70% at 18% 0%, #222a66 0%, rgba(18, 23, 58, 0) 62%), var(--bg);
+  background: radial-gradient(120% 60% at 12% -4%, rgba(124, 88, 255, .3) 0%, rgba(16, 11, 31, 0) 62%), radial-gradient(80% 40% at 108% 0%, rgba(214, 98, 196, .14), rgba(16, 11, 31, 0) 60%), var(--bg);
 }
 main { width: 100%; max-width: 400px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .mark { width: 84px; height: 84px; border-radius: 21px; overflow: hidden; box-shadow: 0 16px 40px rgba(4, 7, 24, .6); }
@@ -37,14 +37,14 @@ main > * { min-width: 0; }
 form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 label { font-weight: 650; font-size: 15px; }
 .field { display: flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 4px 4px 4px 16px; }
-.field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(174, 188, 255, .22); }
+.field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(181, 157, 255, .22); }
 .field input { flex: 1; width: 100%; min-width: 0; height: 48px; border: 0; outline: 0; background: transparent; color: var(--ink); font: 600 19px/1.2 -apple-system, system-ui, sans-serif; letter-spacing: .02em; }
 .show { border: 0; background: none; color: var(--accent); font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1; padding: 14px 12px; border-radius: 12px; }
-.go { margin-top: 6px; min-height: 56px; border: 0; border-radius: 18px; background: var(--foil); color: #141a3c; font: 800 17.5px/1 -apple-system, system-ui, sans-serif; }
+.go { margin-top: 6px; min-height: 56px; border: 0; border-radius: 18px; background: var(--foil); color: #170f2d; font: 800 17.5px/1 -apple-system, system-ui, sans-serif; }
 .go[disabled] { opacity: .65; }
 .msg { min-height: 1.45em; font-size: 15px; color: var(--muted); }
 .msg.bad { color: var(--bad); }
-.install { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--line); background: rgba(27, 33, 71, .72); }
+.install { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--line); background: rgba(26, 20, 48, .72); }
 .install h2 { margin: 0; font-size: 17px; line-height: 1.3; }
 .install ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
 .install li { color: var(--ink); }
@@ -52,7 +52,7 @@ label { font-weight: 650; font-size: 15px; }
 .install .soft { font-size: 14px; }
 .ghost { justify-self: start; border: 0; background: none; color: var(--accent); font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; padding: 8px 0; }
 .opening { color: var(--muted); font-size: 16px; display: flex; align-items: center; gap: 10px; }
-.opening i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(174, 188, 255, .3); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+.opening i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(181, 157, 255, .3); border-top-color: var(--accent); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .opening i { animation: none; } }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -75,7 +75,7 @@ label { font-weight: 650; font-size: 15px; }
 <circle cx="422.0" cy="122.0" r="5.0" fill="#f3f4ff" opacity=".6"/>
 <circle cx="368.0" cy="82.0" r="4.0" fill="#f3f4ff" opacity=".5"/>
 </svg></div>
-  <h1>Marq-It Budget</h1>
+  <h1>Marq-It</h1>
   <p class="lead" id="lead">Enter your passcode to open your budget. You only do this once on each phone.</p>
   <section class="install" id="install-ios" hidden aria-labelledby="ios-h">
     <h2 id="ios-h">Put it on your Home Screen first</h2>
